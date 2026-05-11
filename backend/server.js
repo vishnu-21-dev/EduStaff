@@ -83,9 +83,9 @@ mountRoute('/api/syllabus', './routes/syllabus', true)
 mountRoute('/api/uploads', './routes/uploads', false, true)
 mountRoute('/api/utils', './routes/utils', false, true)
 
-// root redirect to login (login.html should be in public root)
+// root serve landing page
 app.get('/', (req, res) => {
-  res.redirect('/login.html')
+  res.sendFile(path.join(publicDir, 'index.html'))
 })
 
 app.get('/api/health', (req, res) => res.json({ ok: true, ts: Date.now() }))

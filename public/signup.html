@@ -5,17 +5,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Sign up — SNPSU HRD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6fbff;
-      --card: #fff;
-      --accent: #0b63d6;
-      --muted: #6b7280
+      --bg: #EAEAEA;
+      --card: #FFFFFF;
+      --accent: #8C1515;
+      --muted: #53565A;
+      --border: #D5D5D4;
     }
 
     * {
       box-sizing: border-box;
-      font-family: Inter, system-ui, Segoe UI, Roboto, Arial
+      font-family: 'Inter', system-ui, Segoe UI, Roboto, Arial
     }
 
     body {
@@ -32,12 +34,13 @@
       width: 100%;
       max-width: 920px;
       background: var(--card);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 12px 40px rgba(11, 99, 214, 0.06);
+      border-radius: 4px;
+      padding: 40px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
       display: grid;
       grid-template-columns: 1fr 320px;
-      gap: 18px
+      gap: 40px;
+      border-top: 5px solid var(--accent);
     }
 
     .left {
@@ -47,50 +50,68 @@
     .h {
       font-weight: 800;
       color: var(--accent);
-      font-size: 20px;
-      margin-bottom: 6px
+      font-size: 24px;
+      margin-bottom: 8px
     }
 
     .sub {
       color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 12px
+      font-size: 14px;
+      margin-bottom: 24px
     }
 
     .form {
       display: flex;
       flex-direction: column;
-      gap: 10px
+      gap: 16px
     }
 
     .input,
     select {
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #e6eefb;
-      font-size: 14px;
-      background: #fff
+      padding: 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      background: #fff;
+      width: 100%;
+    }
+
+    .input:focus, select:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(140, 21, 21, 0.1);
     }
 
     .row {
       display: flex;
-      gap: 10px
+      gap: 16px
     }
 
     .btn {
-      padding: 10px;
-      border-radius: 8px;
+      padding: 12px 24px;
+      border-radius: 4px;
       border: 0;
       background: var(--accent);
       color: #fff;
       font-weight: 700;
-      cursor: pointer
+      cursor: pointer;
+      font-size: 15px;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+        background-color: #820000;
     }
 
     .ghost {
       background: #fff;
-      border: 1px solid #e6eefb;
+      border: 1px solid var(--border);
       color: var(--accent)
+    }
+
+    .ghost:hover {
+        background-color: #fcfcfc;
+        border-color: var(--accent);
     }
 
     .note {
@@ -99,27 +120,31 @@
     }
 
     .err {
-      color: #ef4444;
-      font-size: 13px;
-      margin-top: 6px
+      color: #B1040E;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 8px
     }
 
     .success {
-      color: #059669;
-      font-size: 13px;
-      margin-top: 6px
+      color: #006F54;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 8px
     }
 
     .link {
-      margin-top: 12px;
-      color: #0b63d6;
+      margin-top: 20px;
+      color: #fff;
       cursor: pointer;
-      text-decoration: underline
+      text-decoration: underline;
+      font-weight: 600;
     }
 
     @media(max-width:920px) {
       .box {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
+        padding: 30px;
       }
     }
   </style>
@@ -128,15 +153,15 @@
 <body>
   <div class="box">
     <div class="left">
-      <div class="h">Create account</div>
-
+      <div class="h">Create Academic Account</div>
+      <div class="sub">Register your credentials to access the SNPSU portals.</div>
 
       <form id="signupForm" class="form" autocomplete="off">
         <input id="empId" class="input" placeholder="Employee ID (eg. T101)" required />
-        <input id="fullName" class="input" placeholder="Full name" required />
+        <input id="fullName" class="input" placeholder="Full Name" required />
         <div class="row">
-          <input id="email" class="input" placeholder="Email address" type="email" />
-          <input id="phone" class="input" placeholder="Phone" />
+          <input id="email" class="input" placeholder="Email Address" type="email" />
+          <input id="phone" class="input" placeholder="Phone Number" />
         </div>
         <div class="row">
           <input id="dept" class="input" placeholder="Department (eg. CSE)" />
@@ -147,13 +172,13 @@
           </select>
         </div>
         <div style="display:flex;flex-direction:column">
-          <label class="note" style="margin-bottom:6px">Date of birth (used as password)</label>
+          <label class="note" style="margin-bottom:6px; font-weight: 600;">Date of Birth (Used as initial password)</label>
           <input id="dob" class="input" type="date" required />
         </div>
 
-        <div style="display:flex;gap:10px;align-items:center;margin-top:6px">
-          <button type="submit" class="btn">Create account & continue</button>
-          <button type="button" class="btn ghost" id="toLogin">Already have an account</button>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:10px">
+          <button type="submit" class="btn">Create Account</button>
+          <button type="button" class="btn ghost" id="toLogin">Sign In Instead</button>
         </div>
         <div id="msg" class="note"></div>
         <div id="error" class="err"></div>
@@ -162,10 +187,12 @@
     </div>
 
     <div
-      style="background:linear-gradient(180deg,#0b63d6,#0a57c1);color:#fff;border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center">
-      <h2 style="margin:0">SNPSU · HRD</h2>
+      style="background:linear-gradient(180deg,#8C1515,#820000);color:#fff;border-radius:4px;padding:30px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+      <h2 style="margin:0; font-weight: 800; font-size: 28px;">SNPSU</h2>
+      <p style="margin-top: 10px; opacity: 0.9; font-size: 14px;">Unified Human Resource Development & Academic Management</p>
 
-      <div class="link" id="openLogin">Go to login</div>
+      <div class="link" id="openLogin">Already Registered? Login</div>
+      <div class="link" onclick="location.href='/'" style="margin-top: 40px; font-size: 13px; opacity: 0.8;">&larr; Back to Portal Home</div>
     </div>
   </div>
 
@@ -185,13 +212,13 @@
       function redirectByRole(role) {
         if (!role) location.href = './teachers/dashboard.html'
         else if (role.toLowerCase() === 'teacher') location.href = './teachers/dashboard.html'
-        else if (role.toLowerCase() === 'hod') location.href = './hrd/syllabus-view.html'
+        else if (role.toLowerCase() === 'hod') location.href = './hod/dashboard.html'
         else if (role.toLowerCase() === 'admin') location.href = './hrd/schedule-admin.html'
         else location.href = './teachers/dashboard.html'
       }
 
-      document.getElementById('toLogin').addEventListener('click', () => location.href = './teachers/login.html')
-      document.getElementById('openLogin').addEventListener('click', () => location.href = './teachers/login.html')
+      document.getElementById('toLogin').addEventListener('click', () => location.href = './login.html')
+      document.getElementById('openLogin').addEventListener('click', () => location.href = './login.html')
 
       const form = document.getElementById('signupForm')
       const err = document.getElementById('error')
@@ -224,7 +251,7 @@
         // Save to localStorage first (works offline)
         const users = loadUsers()
         if (users.find(u => u.empId && u.empId.toLowerCase() === empId.toLowerCase())) {
-          err.textContent = 'Employee ID already exists in local storage'
+          err.textContent = 'Employee ID already exists'
           return
         }
 
@@ -253,20 +280,20 @@
           if (!res.ok) {
             // Backend error, but localStorage save succeeded
             console.warn('Backend sync failed:', data.error)
-            msg.textContent = 'Saved locally (server sync failed)'
+            msg.textContent = 'Account created locally'
           } else {
             msg.textContent = ''
-            success.textContent = 'Account created and synced. Logging you in...'
+            success.textContent = 'Account created and synced successfully.'
           }
         } catch (e) {
           // Network error, but localStorage save succeeded
           console.warn('Backend unreachable:', e)
-          msg.textContent = 'Saved locally (server offline)'
+          msg.textContent = 'Account created locally'
         }
 
         // Login regardless of backend sync status
         localStorage.setItem('loggedInTeacher', JSON.stringify({ empId: record.empId, name: record.fullName, role: record.role, dept: record.dept }))
-        setTimeout(() => redirectByRole(record.role), 1000)
+        setTimeout(() => redirectByRole(record.role), 1500)
       })
     })
   </script>

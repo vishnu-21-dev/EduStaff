@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNPSU Academic Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cardinal-red: #8C1515;
+            --black: #2E2D29;
+            --white: #FFFFFF;
+            --light-grey: #EAEAEA;
+            --dark-red: #820000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-grey);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        .header {
+            background-color: var(--cardinal-red);
+            color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--dark-red);
+        }
+
+        .header .brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+
+        .hero {
+            background-color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #D5D5D4;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--cardinal-red);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #53565A;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .portals {
+            max-width: 1200px;
+            margin: -2rem auto 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        .portal-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--cardinal-red);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .portal-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .portal-card p {
+            color: #53565A;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--cardinal-red);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-red);
+        }
+
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+            .portals {
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="brand">SNPSU</div>
+    </header>
+
+    <section class="hero">
+        <h1>Academic Portal</h1>
+        <p>Providing a unified digital experience for students, faculty, and administration to excel in education and research.</p>
+    </section>
+
+    <main class="portals">
+        <div class="portal-card">
+            <h2>Teacher Portal</h2>
+            <p>Access your schedules, manage syllabus trackers, and upload classroom materials.</p>
+            <a href="/login.html" class="btn">Enter Portal</a>
+        </div>
+        <div class="portal-card">
+            <h2>HOD Portal</h2>
+            <p>Departmental oversight, syllabus management, and academic coordination.</p>
+            <a href="/login.html" class="btn">Enter Portal</a>
+        </div>
+        <div class="portal-card">
+            <h2>Administrative Office</h2>
+            <p>Centralized management for HR, scheduling, and institutional records.</p>
+            <a href="/login.html" class="btn">Admin Login</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 SNPSU Academy. All Rights Reserved.</p>
+        <p style="margin-top: 0.5rem;">Inspired by Academic Excellence</p>
+    </footer>
+</body>
+</html>

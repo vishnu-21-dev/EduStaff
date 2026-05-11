@@ -8,39 +8,42 @@
     <script src="/assets/js/auth-client.js"></script>
     <style>
         :root {
-            --bg: #0f1724;
-            --card: #0b1220;
-            --muted: #9aa4b2;
-            --accent: #06b6d4
+            --bg: #EAEAEA;
+            --card: #FFFFFF;
+            --muted: #53565A;
+            --accent: #8C1515;
+            --sidebar-bg: #2E2D29;
         }
 
         * {
             box-sizing: border-box;
-            font-family: Inter, system-ui, Segoe UI, Roboto, Arial
+            font-family: 'Inter', system-ui, Arial
         }
 
         body {
             margin: 0;
-            background: linear-gradient(180deg, #071022 0%, var(--bg) 100%);
-            color: #e6eef6
+            background: var(--bg);
+            color: #2E2D29
         }
 
         .layout {
             display: grid;
-            grid-template-columns: 260px 1fr;
+            grid-template-columns: 280px 1fr;
             min-height: 100vh
         }
 
         .sidebar {
-            background: linear-gradient(180deg, #031426 0%, #071428 100%);
-            padding: 20px;
-            border-right: 1px solid rgba(255, 255, 255, 0.03)
+            background: var(--sidebar-bg);
+            padding: 24px;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
 
         .brand {
-            font-weight: 700;
-            font-size: 18px;
-            margin-bottom: 18px
+            font-weight: 800;
+            font-size: 20px;
+            margin-bottom: 24px;
+            color: #fff;
         }
 
         .nav {
@@ -50,34 +53,41 @@
         }
 
         .nav a {
-            color: var(--muted);
+            color: rgba(255,255,255,0.7);
             text-decoration: none;
-            padding: 10px;
-            border-radius: 8px;
-            display: block
+            padding: 12px;
+            border-radius: 4px;
+            display: block;
+            font-weight: 600;
+            transition: all 0.2s;
         }
 
-        .nav a.active {
-            background: rgba(255, 255, 255, 0.03);
+        .nav a.active, .nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
             color: #fff
         }
 
         .main {
-            padding: 24px
+            padding: 32px
         }
 
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px
+            margin-bottom: 24px;
+            background: #fff;
+            padding: 16px 24px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
 
         .card {
             background: var(--card);
-            padding: 16px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.02)
+            padding: 24px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent);
         }
 
         .grid {
@@ -94,33 +104,50 @@
 
         th,
         td {
-            padding: 10px;
+            padding: 12px;
             text-align: left;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-            font-size: 14px
+            border-bottom: 1px solid var(--bg);
+            font-size: 14px;
+            color: #2E2D29;
         }
 
         th {
             color: var(--muted);
-            font-weight: 600
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.05em;
         }
 
         .btn {
-            background: linear-gradient(90deg, var(--accent), #3b82f6);
-            padding: 8px 12px;
-            border-radius: 8px;
+            background: var(--accent);
+            padding: 10px 18px;
+            border-radius: 4px;
             border: none;
-            color: #021;
-            cursor: pointer
+            color: #fff;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #820000;
         }
 
         .ghost {
             background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            padding: 8px 10px;
-            border-radius: 8px;
-            color: var(--muted);
-            cursor: pointer
+            border: 1px solid var(--accent);
+            padding: 8px 12px;
+            border-radius: 4px;
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .ghost:hover {
+            background: var(--accent);
+            color: #fff;
         }
 
         .modal-backdrop {
